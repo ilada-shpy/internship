@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="lo" id="htmlRoot">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sign In / Sign up — Mobile Legends Bang Bang</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Noto+Sans+Lao:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+  rel="stylesheet"
+/>
+
+<style>
+  :root {
+    --bg-void: #070707;
+    --bg-panel: #101010;
+    --bg-panel-2: #171717;
+    --gold: #d71920;
+    --gold-bright: #ff3b3b;
+    --violet: #b00000;
+    --teal: #7a0b0b;
+    --ink: #eceef6;
+    --ink-dim: #a6a6a6;
+    --line: rgba(255, 45, 45, 0.22);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg-void);
+    color: var(--ink);
+    font-family: "Manrope", "Noto Sans Lao", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, .display {
+    font-family: "Cinzel", "Noto Sans Lao", serif;
+    letter-spacing: 0.02em;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  ::selection { background: var(--violet); color: white; }
+
+  /* =========================================================
+     NAV (matches home page)
+     ========================================================= */
+
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 40px;
+    background: linear-gradient(180deg, rgba(10, 13, 22, 0.95), rgba(10, 13, 22, 0.75));
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(8px);
+  }
+
+  .brand { display: flex; align-items: center; gap: 12px; }
+
+  .brand-mark {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 6px;
+    background: linear-gradient(135deg, var(--gold), #6d0000);
+    font-family: "Cinzel", serif;
+    font-weight: 900;
+    font-size: 16px;
+    color: #fff;
+  }
+
+  .brand-text {
+    font-family: "Cinzel", serif;
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: 0.12em;
+    color: var(--gold-bright);
+    line-height: 1;
+  }
+
+  .brand-sub {
+    font-size: 9px;
+    color: var(--ink-dim);
+    letter-spacing: 0.28em;
+    margin-top: 3px;
+  }
+
+  .nav-back {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-dim);
+    letter-spacing: 0.05em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.2s;
+  }
+
+  .nav-back:hover { color: var(--gold-bright); }
+
+  /* =========================================================
+     AUTH STAGE — echoes the hero-banner glow treatment
+     ========================================================= */
+
+  .auth-stage {
+    position: relative;
+    min-height: calc(100vh - 76px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 20% 15%, rgba(215, 25, 32, 0.20), transparent 55%),
+      radial-gradient(ellipse at 80% 85%, rgba(176, 0, 0, 0.16), transparent 50%),
+      linear-gradient(160deg, #171010 0%, #0b0b0b 60%, #050505 100%);
+  }
+
+  .sigil-ring {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    opacity: 0.12;
+    pointer-events: none;
+  }
+
+  .sigil-ring svg {
+    width: min(90vw, 640px);
+    animation: spin 70s linear infinite;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* =========================================================
+     AUTH CARD
+     ========================================================= */
+
+  .auth-card {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 420px;
+    background: linear-gradient(180deg, var(--bg-panel-2), var(--bg-panel));
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 34px 32px 30px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  }
+
+  .season-tag {
+    display: inline-block;
+    font-family: "Cinzel", serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold-bright);
+    letter-spacing: 0.15em;
+    border: 1px solid var(--gold);
+    padding: 3px 10px;
+    border-radius: 2px;
+    margin-bottom: 18px;
+  }
+
+  /* Tabs */
+  .auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--bg-void);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 4px;
+    margin-bottom: 26px;
+  }
+
+  .auth-tab {
+    text-align: center;
+    padding: 10px 0;
+    font-family: "Cinzel", serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--ink-dim);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.25s, color 0.25s;
+    user-select: none;
+  }
+
+  .auth-tab.active {
+    background: linear-gradient(135deg, var(--gold), #9e1016);
+    color: #fff;
+  }
+
+  .auth-title {
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--gold-bright);
+    margin-bottom: 6px;
+    text-shadow: 0 2px 24px rgba(240, 205, 138, 0.2);
+  }
+
+  .auth-desc {
+    color: var(--ink-dim);
+    font-size: 13.5px;
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+
+  /* Fields */
+  .field { margin-bottom: 16px; }
+
+  .field label {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+    margin-bottom: 7px;
+  }
+
+  .field input {
+    width: 100%;
+    padding: 12px 14px;
+    background: var(--bg-void);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    color: var(--ink);
+    font-family: "Manrope", "Noto Sans Lao", sans-serif;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .field input::placeholder { color: #5c5c5c; }
+
+  .field input:focus {
+    outline: none;
+    border-color: var(--gold-bright);
+    box-shadow: 0 0 0 3px rgba(255, 59, 59, 0.15);
+  }
+
+  .field-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+    font-size: 12.5px;
+  }
+
+  .remember {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink-dim);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .remember input {
+    accent-color: var(--gold);
+    width: 14px;
+    height: 14px;
+  }
+
+  .forgot { color: var(--ink-dim); transition: color 0.2s; }
+  .forgot:hover { color: var(--gold-bright); }
+
+  /* Submit button — mirrors .hero-cta */
+  .auth-submit {
+    width: 100%;
+    padding: 13px 0;
+    background: linear-gradient(135deg, var(--gold), #9e1016);
+    color: #ffffff;
+    font-family: "Cinzel", serif;
+    font-weight: 800;
+    font-size: 13.5px;
+    letter-spacing: 0.1em;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: filter 0.2s, transform 0.2s;
+  }
+
+  .auth-submit:hover { filter: brightness(1.1); transform: translateY(-1px); }
+
+  .auth-switch {
+    margin-top: 22px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--ink-dim);
+  }
+
+  .auth-switch a {
+    color: var(--gold-bright);
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .auth-switch a:hover { text-decoration: underline; }
+
+  .terms {
+    margin-top: 16px;
+    font-size: 11px;
+    line-height: 1.6;
+    color: #6f6f6f;
+    text-align: center;
+  }
+
+  .terms a { color: var(--ink-dim); text-decoration: underline; }
+
+  /* Panels */
+  .auth-panel { display: none; }
+  .auth-panel.active { display: block; }
+
+  @media (max-width: 480px) {
+    .nav { padding: 14px 18px; }
+    .auth-card { padding: 28px 22px 24px; }
+  }
+</style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="brand">
+      <div class="brand-mark">A</div>
+      <div>
+        <div class="brand-text">ASHVEIL</div>
+        <div class="brand-sub">MOBILE LEGENDS FAN HUB</div>
+      </div>
+    </div>
+
+    <a class="nav-back" href="index.html">← <span data-i18n="backHome">ກັບໜ້າຫຼັກ</span></a>
+  </nav>
+
+  <div class="auth-stage">
+
+    <div class="sigil-ring" aria-hidden="true">
+      <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="250" cy="250" r="220" fill="none" stroke="#ff3b3b" stroke-width="1.5" stroke-dasharray="4 10"/>
+        <circle cx="250" cy="250" r="160" fill="none" stroke="#ff3b3b" stroke-width="1"/>
+      </svg>
+    </div>
+
+    <div class="auth-card">
+      <span class="season-tag" data-i18n="seasonTag">SEASON 34</span>
+
+      <div class="auth-tabs">
+        <div class="auth-tab active" id="tabLogin" data-i18n="tabLogin">ເຂົ້າສູ່ລະບົບ</div>
+        <div class="auth-tab" id="tabSignup" data-i18n="tabSignup">ສະໝັກສະມາຊິກ</div>
+      </div>
+
+      <!-- LOGIN -->
+      <div class="auth-panel active" id="panelLogin">
+        <h1 class="auth-title" data-i18n="loginTitle">ຍິນດີຕ້ອນຮັບກັບຄືນ</h1>
+        <p class="auth-desc" data-i18n="loginDesc">ເຂົ້າສູ່ລະບົບເພື່ອຕິດຕາມຂ່າວສານ, ອັນດັບ ແລະ ຮັບຂອງລາງວັນປະຈຳ Season</p>
+
+        <form id="formLogin">
+          <div class="field">
+            <label data-i18n="labelAccount">ອີເມວ ຫຼື ຊື່ຜູ້ໃຊ້</label>
+            <input type="text" placeholder="you@example.com" required />
+          </div>
+          <div class="field">
+            <label data-i18n="labelPassword">ລະຫັດຜ່ານ</label>
+            <input type="password" placeholder="••••••••" required />
+          </div>
+          <div class="field-row">
+            <label class="remember">
+              <input type="checkbox" />
+              <span data-i18n="remember">ຈື່ຂ້ອຍໄວ້</span>
+            </label>
+            <a class="forgot" href="#" data-i18n="forgot">ລືມລະຫັດຜ່ານ?</a>
+          </div>
+          <button type="submit" class="auth-submit" data-i18n="loginBtn">ເຂົ້າສູ່ລະບົບ</button>
+        </form>
+
+        <div class="auth-switch">
+          <span data-i18n="noAccount">ຍັງບໍ່ມີບັນຊີ?</span>
+          <a id="goSignup" data-i18n="createOne">ສະໝັກສະມາຊິກ</a>
+        </div>
+      </div>
+
+      <!-- SIGN UP -->
+      <div class="auth-panel" id="panelSignup">
+        <h1 class="auth-title" data-i18n="signupTitle">ເຂົ້າຮ່ວມ ASHVEIL</h1>
+        <p class="auth-desc" data-i18n="signupDesc">ສ້າງບັນຊີໃໝ່ເພື່ອຕິດຕາມ Hero, ຂ່າວສານ ແລະ ອິເວັນຕ່າງໆແບບເອກກະລັກ</p>
+
+        <form id="formSignup">
+          <div class="field">
+            <label data-i18n="labelUsername">ຊື່ຜູ້ໃຊ້</label>
+            <input type="text" placeholder="Ashveil_Player" required />
+          </div>
+          <div class="field">
+            <label data-i18n="labelEmail">ອີເມວ</label>
+            <input type="email" placeholder="you@example.com" required />
+          </div>
+          <div class="field">
+            <label data-i18n="labelPassword">ລະຫັດຜ່ານ</label>
+            <input type="password" placeholder="••••••••" required />
+          </div>
+          <div class="field">
+            <label data-i18n="labelConfirm">ຢືນຢັນລະຫັດຜ່ານ</label>
+            <input type="password" placeholder="••••••••" required />
+          </div>
+          <div class="field-row" style="margin-bottom:22px;">
+            <label class="remember">
+              <input type="checkbox" required />
+              <span data-i18n="agreeTerms">ຂ້ອຍຍອມຮັບເງື່ອນໄຂການໃຊ້ງານ</span>
+            </label>
+          </div>
+          <button type="submit" class="auth-submit" data-i18n="signupBtn">ສະໝັກສະມາຊິກ</button>
+        </form>
+
+        <div class="auth-switch">
+          <span data-i18n="hasAccount">ມີບັນຊີແລ້ວ?</span>
+          <a id="goLogin" data-i18n="loginInstead">ເຂົ້າສູ່ລະບົບ</a>
+        </div>
+
+        <p class="terms" data-i18n="termsNote">
+          ໂດຍການສະໝັກສະມາຊິກ ທ່ານຍອມຮັບ Terms of Service ແລະ Privacy Policy ຂອງພວກເຮົາ
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+<script>
+  /* =========================================================
+     I18N — Lao / English
+     ========================================================= */
+  const I18N = {
+    backHome:    { lo: "ກັບໜ້າຫຼັກ", en: "Back home" },
+    seasonTag:   { lo: "SEASON 34", en: "SEASON 34" },
+    tabLogin:    { lo: "ເຂົ້າສູ່ລະບົບ", en: "Sign In" },
+    tabSignup:   { lo: "ສະໝັກສະມາຊິກ", en: "Sign Up" },
+    loginTitle:  { lo: "ຍິນດີຕ້ອນຮັບກັບຄືນ", en: "Welcome back" },
+    loginDesc:   { lo: "ເຂົ້າສູ່ລະບົບເພື່ອຕິດຕາມຂ່າວສານ, ອັນດັບ ແລະ ຮັບຂອງລາງວັນປະຈຳ Season", en: "Sign in to follow news, rankings and claim your season rewards." },
+    labelAccount:{ lo: "ອີເມວ ຫຼື ຊື່ຜູ້ໃຊ້", en: "Email or username" },
+    labelPassword:{ lo: "ລະຫັດຜ່ານ", en: "Password" },
+    remember:    { lo: "ຈື່ຂ້ອຍໄວ້", en: "Remember me" },
+    forgot:      { lo: "ລືມລະຫັດຜ່ານ?", en: "Forgot password?" },
+    loginBtn:    { lo: "ເຂົ້າສູ່ລະບົບ", en: "Sign In" },
+    noAccount:   { lo: "ຍັງບໍ່ມີບັນຊີ?", en: "Don't have an account?" },
+    createOne:   { lo: "ສະໝັກສະມາຊິກ", en: "Create one" },
+    signupTitle: { lo: "ເຂົ້າຮ່ວມ ASHVEIL", en: "Join ASHVEIL" },
+    signupDesc:  { lo: "ສ້າງບັນຊີໃໝ່ເພື່ອຕິດຕາມ Hero, ຂ່າວສານ ແລະ ອິເວັນຕ່າງໆແບບເອກກະລັກ", en: "Create an account to track heroes, news and exclusive events." },
+    labelUsername:{ lo: "ຊື່ຜູ້ໃຊ້", en: "Username" },
+    labelEmail:  { lo: "ອີເມວ", en: "Email" },
+    labelConfirm:{ lo: "ຢືນຢັນລະຫັດຜ່ານ", en: "Confirm password" },
+    agreeTerms:  { lo: "ຂ້ອຍຍອມຮັບເງື່ອນໄຂການໃຊ້ງານ", en: "I agree to the Terms of Service" },
+    signupBtn:   { lo: "ສະໝັກສະມາຊິກ", en: "Create Account" },
+    hasAccount:  { lo: "ມີບັນຊີແລ້ວ?", en: "Already have an account?" },
+    loginInstead:{ lo: "ເຂົ້າສູ່ລະບົບ", en: "Sign in" },
+    termsNote:   { lo: "ໂດຍການສະໝັກສະມາຊິກ ທ່ານຍອມຮັບ Terms of Service ແລະ Privacy Policy ຂອງພວກເຮົາ", en: "By signing up you agree to our Terms of Service and Privacy Policy." }
+  };
+
+  let currentLang = "lo";
+
+  function applyLang(lang) {
+    currentLang = lang;
+    document.getElementById("htmlRoot").setAttribute("lang", lang);
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const key = el.getAttribute("data-i18n");
+      if (I18N[key]) el.textContent = I18N[key][lang];
+    });
+  }
+
+  /* =========================================================
+     TAB SWITCHING
+     ========================================================= */
+  const tabLogin = document.getElementById("tabLogin");
+  const tabSignup = document.getElementById("tabSignup");
+  const panelLogin = document.getElementById("panelLogin");
+  const panelSignup = document.getElementById("panelSignup");
+
+  function showLogin() {
+    tabLogin.classList.add("active");
+    tabSignup.classList.remove("active");
+    panelLogin.classList.add("active");
+    panelSignup.classList.remove("active");
+  }
+
+  function showSignup() {
+    tabSignup.classList.add("active");
+    tabLogin.classList.remove("active");
+    panelSignup.classList.add("active");
+    panelLogin.classList.remove("active");
+  }
+
+  tabLogin.addEventListener("click", showLogin);
+  tabSignup.addEventListener("click", showSignup);
+  document.getElementById("goSignup").addEventListener("click", showSignup);
+  document.getElementById("goLogin").addEventListener("click", showLogin);
+
+  /* =========================================================
+     FORM SUBMIT (front-end only demo)
+     ========================================================= */
+  document.getElementById("formLogin").addEventListener("submit", e => {
+    e.preventDefault();
+    const account = e.currentTarget.querySelector("input[type='text']").value.trim();
+    localStorage.setItem("ashveilUser", JSON.stringify({ account }));
+    alert(currentLang === "lo" ? "ກຳລັງເຂົ້າສູ່ລະບົບ..." : "Signing in...");
+  });
+
+  document.getElementById("formSignup").addEventListener("submit", e => {
+    e.preventDefault();
+    const account = e.currentTarget.querySelector("input[type='text']").value.trim();
+    localStorage.setItem("ashveilUser", JSON.stringify({ account }));
+    alert(currentLang === "lo" ? "ສ້າງບັນຊີສຳເລັດ!" : "Account created!");
+  });
+
+  applyLang(
+    localStorage.getItem("ashveilLanguage") === "en"
+      ? "en"
+      : "lo"
+  );
+
+  const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT.appspot.com",
+  messagingSenderId: "YOUR_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};
+</script>
+
+
+</body>
+</html>
