@@ -92,6 +92,11 @@
     }
 
 
+    html {
+      scroll-behavior: smooth;
+    }
+
+
     /* =========================================================
        3. BODY
        ---------------------------------------------------------
@@ -272,6 +277,22 @@
     }
 
 
+    .subnav a::after {
+      content: "";
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 0;
+      height: 3px;
+      background: #ff2638;
+      border-radius: 3px;
+      box-shadow: 0 0 12px rgba(255, 38, 56, 0.65);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.25s ease;
+    }
+
+
     /* Hover Effect */
     .subnav a:hover {
       color: var(--gold-bright);
@@ -284,15 +305,7 @@
 
 
     .subnav a.active::after {
-      content: "";
-      position: absolute;
-      left: 12px;
-      right: 12px;
-      bottom: 0;
-      height: 3px;
-      background: #ff2638;
-      border-radius: 3px;
-      box-shadow: 0 0 12px rgba(255, 38, 56, 0.65);
+      transform: scaleX(1);
     }
 
 
@@ -1255,7 +1268,7 @@
         40px
         10px;
 
-      scroll-margin-top: 30px;
+      scroll-margin-top: 50px;
     }
 
 
@@ -1613,9 +1626,9 @@
 
       gap: 0;
 
-      border-bottom:
-        1px solid
-        rgba(255,255,255,.08);
+      width: 100%;
+
+      position: relative;
 
       margin:
         26px
@@ -1624,12 +1637,86 @@
     }
 
 
+    .tabs::after {
+
+      content: "";
+
+      position: absolute;
+
+      left: 0;
+      right: 0;
+      bottom: 0;
+
+      height: 2px;
+
+      background:
+        linear-gradient(
+          90deg,
+          transparent,
+          #5c080d 12%,
+          #a5101b 28%,
+          #ff2638 43%,
+          #ff7a7a 50%,
+          #ff2638 57%,
+          #a5101b 72%,
+          #5c080d 88%,
+          transparent
+        );
+
+      opacity: .8;
+
+      box-shadow:
+        0 0 5px
+        rgba(255, 38, 56, .95),
+        0 0 12px
+        rgba(255, 59, 59, .75),
+        0 0 24px
+        rgba(215, 25, 32, .55);
+    }
+
+
     /* News Tab */
     .tab {
 
       position: relative;
 
-      flex: 0 0 auto;
+      z-index: 1;
+
+      flex: 0 0 15%;
+
+      min-width: 0;
+
+      min-height: 56px;
+
+      padding:
+        10px
+        18px
+        13px;
+
+      border: 0;
+
+      background:
+        linear-gradient(
+          180deg,
+          #120707 0%,
+          #3a0a0e 72%,
+          #650f16 100%
+        );
+
+      color: #858894;
+
+      cursor: pointer;
+
+      transition:
+        color .25s,
+        background .25s;
+    }
+
+
+    /* Plain More link after the category tabs */
+    .tab-more {
+
+      flex: 0 0 25%;
 
       padding:
         10px
@@ -1640,12 +1727,20 @@
 
       background: transparent;
 
-      color: #858894;
+      color: #fff;
+
+      min-height: 56px;
+
+      text-align: right;
+
+      white-space: nowrap;
 
       cursor: pointer;
+    }
 
-      transition:
-        color .25s;
+
+    .tab-more:hover {
+      color: var(--gold-bright);
     }
 
 
@@ -1658,6 +1753,13 @@
     .tab.active {
 
       color: #fff;
+
+      background:
+        linear-gradient(
+          180deg,
+          #21090c 0%,
+          #8f121b 100%
+        );
     }
 
 
@@ -1737,7 +1839,7 @@
 
       grid-template-columns:
         repeat(
-          2,
+          4,
           minmax(0, 1fr)
         );
 
@@ -1745,10 +1847,20 @@
     }
 
 
+    .news-page .events-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      justify-content: start;
+    }
+
+
     /* News Card */
     .news-card {
-  width: 300px;
-  height: 250px;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: auto;
+      min-height: 250px;
 
   gap: 10px;
   border: 1px solid var(--line);
@@ -2043,6 +2155,14 @@
 
       .news-page .news-grid {
         grid-template-columns: 1fr;
+      }
+
+      .news-page .events-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .events-grid .news-card {
+        width: 100%;
       }
     }
 
@@ -2379,6 +2499,8 @@
           </div>
 
         </article>
+
+        <!-- Hero Slide 3 -->
         <article class="hero-slide">
 
           <img
@@ -2422,12 +2544,12 @@
 
         </article>
 
-        <!-- HERO SLIDE 3: ຮູບພື້ນຫຼັງແຍກສະເພາະຂອງ slide ນີ້ -->
+        <!-- Hero Slide 4 -->
         <article class="hero-slide">
 
           <img
             class="hero-bg-img"
-            src="esport_1.jpeg"
+            src="FMVP.png"
             alt=""
             loading="lazy"
           >
@@ -2466,7 +2588,6 @@
 
         </article>
 
-
         <!-- =================================================
              HERO SLIDER DOTS
              ================================================= -->
@@ -2489,6 +2610,11 @@
           <button
             class="hero-dot"
             aria-label="Slide 3"
+          ></button>
+
+          <button
+            class="hero-dot"
+            aria-label="Slide 4"
           ></button>
 
         </div>
@@ -3100,13 +3226,13 @@
             <!-- News Card -->
             <a
               class="news-card"
-              href="news/patch-3-4-12.html"
+              href="news/patch-1-8-44.html"
             >
 
               <div class="news-thumb">
                 <img
-                  src="https://placehold.co/240x152/1a0d0d/ff4655?text=Patch"
-                  alt="Version 3.4.12 patch notes thumbnail"
+                  src="Patch.webp"
+                  alt="Version 1.8.44 patch notes thumbnail"
                   loading="lazy"
                 >
               </div>
@@ -3161,13 +3287,45 @@
 
               <div class="news-thumb">
                 <img
+                  src="Patch.webp"
+                  alt="Patch news thumbnail"
+                  loading="lazy"
+                >
+              </div>
+
+              <div class="news-body">
+                <div class="news-tag">PATCH</div>
+                <div class="news-title">Version 1.8.44 Patch Notes</div>
+                <div class="news-meta">
+                  <span>👁 71,115</span>
+                  <span>2026-06-17</span>
+                </div>
+              </div>
+
+            </a>
+
+            <!-- Patch News 2 -->
+            <a
+              class="news-card"
+              href="news/patch-3-4-12.html"
+            >
+
+              <div class="news-thumb">
+                <img
                   src="https://placehold.co/240x152/1a0d0d/ff4655?text=Patch"
                   alt="Patch news thumbnail"
                   loading="lazy"
                 >
               </div>
 
-              <!-- News content -->
+              <div class="news-body">
+                <div class="news-tag">PATCH</div>
+                <div class="news-title">Latest Balance Changes</div>
+                <div class="news-meta">
+                  <span>👁 42,830</span>
+                  <span>2026-06-17</span>
+                </div>
+              </div>
 
             </a>
 
@@ -3179,7 +3337,7 @@
         <!-- EVENTS CATEGORY -->
         <div class="news-page">
 
-          <div class="news-grid">
+          <div class="news-grid events-grid">
 
             <!-- Event News -->
             <a
@@ -3195,7 +3353,39 @@
                 >
               </div>
 
-              <!-- News content -->
+              <div class="news-body">
+                <div class="news-tag">EVENTS</div>
+                <div class="news-title">Anniversary Celebration</div>
+                <div class="news-meta">
+                  <span>👁 38,420</span>
+                  <span>2026-06-17</span>
+                </div>
+              </div>
+
+            </a>
+
+            <!-- Event News 2 -->
+            <a
+              class="news-card"
+              href="news/season-event.html"
+            >
+
+              <div class="news-thumb">
+                <img
+                  src="champions_1920x1080.jpg"
+                  alt="Season event news thumbnail"
+                  loading="lazy"
+                >
+              </div>
+
+              <div class="news-body">
+                <div class="news-tag">EVENTS</div>
+                <div class="news-title">Season Event Highlights</div>
+                <div class="news-meta">
+                  <span>👁 29,875</span>
+                  <span>2026-06-17</span>
+                </div>
+              </div>
 
             </a>
 
@@ -3223,7 +3413,39 @@
                 >
               </div>
 
-              <!-- News content -->
+              <div class="news-body">
+                <div class="news-tag">ESPORTS</div>
+                <div class="news-title">World Cup Playoffs</div>
+                <div class="news-meta">
+                  <span>👁 54,210</span>
+                  <span>2026-06-17</span>
+                </div>
+              </div>
+
+            </a>
+
+            <!-- Esports News -->
+            <a
+              class="news-card"
+              href="news/world-cup-playoffs.html"
+            >
+
+              <div class="news-thumb">
+                <img
+                  src="GROUP A.png"
+                  alt="Esports news thumbnail"
+                  loading="lazy"
+                >
+              </div>
+
+              <div class="news-body">
+                <div class="news-tag">ESPORTS</div>
+                <div class="news-title">World Cup Group A</div>
+                <div class="news-meta">
+                  <span>👁 46,780</span>
+                  <span>2026-06-17</span>
+                </div>
+              </div>
 
             </a>
 
@@ -3250,7 +3472,14 @@
                 >
               </div>
 
-              <!-- News content -->
+              <div class="news-body">
+                <div class="news-tag">BULLETIN</div>
+                <div class="news-title">Academy Bulletin</div>
+                <div class="news-meta">
+                  <span>👁 18,640</span>
+                  <span>2026-06-17</span>
+                </div>
+              </div>
 
             </a>
 
@@ -3859,6 +4088,16 @@
     /* =========================================================
        10. NEWS CATEGORY SLIDER
        ========================================================= */
+
+    const newsSection =
+      document.getElementById("news");
+
+    const heroesSection =
+      document.getElementById("heroes");
+
+    if (newsSection && heroesSection) {
+      heroesSection.before(newsSection);
+    }
 
     const newsTabs =
       [

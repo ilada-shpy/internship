@@ -247,6 +247,53 @@
     box-shadow: 0 0 0 3px rgba(255, 59, 59, 0.15);
   }
 
+  .field input[type="date"] {
+    color-scheme: dark;
+  }
+
+  .date-input-wrap {
+    position: relative;
+  }
+
+  .date-input-display {
+    position: relative;
+    z-index: 2;
+    cursor: pointer;
+    padding-right: 42px !important;
+  }
+
+  .date-input-wrap::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    z-index: 3;
+    width: 16px;
+    height: 15px;
+    transform: translateY(-50%);
+    pointer-events: none;
+    border: 2px solid var(--gold-bright);
+    border-radius: 3px;
+    background:
+      linear-gradient(
+        var(--gold-bright),
+        var(--gold-bright)
+      ) 0 4px / 100% 2px no-repeat,
+      radial-gradient(
+        circle,
+        var(--gold-bright) 1px,
+        transparent 1.5px
+      ) 3px 8px / 5px 5px repeat-x;
+  }
+
+  .date-input-wrap input[type="date"] {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    opacity: 0;
+    cursor: pointer;
+  }
+
   .field-row {
     display: flex;
     align-items: center;
@@ -402,6 +449,13 @@
             <input type="email" placeholder="you@example.com" required />
           </div>
           <div class="field">
+            <label data-i18n="labelBirthDate">ວັນເດືອນປີເກີດ</label>
+            <div class="date-input-wrap">
+              <input type="text" id="birthDateDisplay" class="date-input-display" placeholder="DD/MM/YYYY" readonly />
+              <input type="date" id="birthDate" required />
+            </div>
+          </div>
+          <div class="field">
             <label data-i18n="labelPassword">ລະຫັດຜ່ານ</label>
             <input type="password" placeholder="••••••••" required />
           </div>
@@ -453,6 +507,7 @@
     signupDesc:  { lo: "ສ້າງບັນຊີໃໝ່ເພື່ອຕິດຕາມ Hero, ຂ່າວສານ ແລະ ອິເວັນຕ່າງໆແບບເອກກະລັກ", en: "Create an account to track heroes, news and exclusive events." },
     labelUsername:{ lo: "ຊື່ຜູ້ໃຊ້", en: "Username" },
     labelEmail:  { lo: "ອີເມວ", en: "Email" },
+    labelBirthDate:{ lo: "ວັນເດືອນປີເກີດ", en: "Date of birth" },
     labelConfirm:{ lo: "ຢືນຢັນລະຫັດຜ່ານ", en: "Confirm password" },
     agreeTerms:  { lo: "ຂ້ອຍຍອມຮັບເງື່ອນໄຂການໃຊ້ງານ", en: "I agree to the Terms of Service" },
     signupBtn:   { lo: "ສະໝັກສະມາຊິກ", en: "Create Account" },
@@ -512,8 +567,30 @@
   document.getElementById("formSignup").addEventListener("submit", e => {
     e.preventDefault();
     const account = e.currentTarget.querySelector("input[type='text']").value.trim();
-    localStorage.setItem("ashveilUser", JSON.stringify({ account }));
+    const birthDate = e.currentTarget.querySelector("input[type='date']").value;
+    localStorage.setItem("ashveilUser", JSON.stringify({ account, birthDate }));
     alert(currentLang === "lo" ? "ສ້າງບັນຊີສຳເລັດ!" : "Account created!");
+  });
+
+  const birthDateInput = document.getElementById("birthDate");
+  const birthDateDisplay = document.getElementById("birthDateDisplay");
+
+  birthDateInput.addEventListener("change", () => {
+    const [year, month, day] = birthDateInput.value.split("-");
+    birthDateDisplay.value =
+      year && month && day
+        ? `${day}/${month}/${year}`
+        : "";
+  });
+
+  birthDateDisplay.addEventListener("click", () => {
+    if (typeof birthDateInput.showPicker === "function") {
+      birthDateInput.showPicker();
+      return;
+    }
+
+    birthDateInput.focus();
+    birthDateInput.click();
   });
 
   applyLang(
