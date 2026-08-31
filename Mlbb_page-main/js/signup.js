@@ -871,7 +871,7 @@
             text: currentLang === "lo"
               ? `ຍິນດີຕ້ອນຮັບ, ${ashveilUser.username || "Player"}!`
               : `Welcome back, ${ashveilUser.username || "Player"}!`,
-            time: currentLang === "lo" ? "ເມື່ອກີດ" : "Just now"
+            time: currentLang === "lo" ? "ລ່າສຸດ" : "Just now"
           };
 
           if (!welcomeHistory.some(item => item.text === welcomeEntry.text)) {

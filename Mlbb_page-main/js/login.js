@@ -176,7 +176,7 @@ import {
           const welcomeHistory = JSON.parse(localStorage.getItem("mlbbWelcomeHistory") || "[]");
           const welcomeEntry = {
             text: currentLang === "lo" ? `ຍິນດີຕ້ອນຮັບ, ${welcomeName}!` : `Welcome back, ${welcomeName}!`,
-            time: currentLang === "lo" ? "ເມື່ອກີດ" : "Just now"
+            time: currentLang === "lo" ? "ລ່າສຸດ" : "Just now"
           };
 
           if (!welcomeHistory.some(item => item.text === welcomeEntry.text)) {

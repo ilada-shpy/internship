@@ -4216,22 +4216,35 @@
         return;
       }
 
+      const currentLang = localStorage.getItem("ashveilLanguage") === "en" ? "en" : "lo";
       const userName =
         savedUser.username ||
         (savedUser.email ? savedUser.email.split("@")[0] : "Player");
 
+      const welcomeText = currentLang === "lo"
+        ? `ຍິນດີຕ້ອນຮັບ, ${userName}!`
+        : `Welcome back, ${userName}!`;
+
+      const welcomeTime = currentLang === "lo" ? "ລ່າສຸດ" : "Just now";
+
       const welcomeHistory = JSON.parse(localStorage.getItem("mlbbWelcomeHistory") || "[]");
-      const welcomeItem = {
-        text: `Welcome back, ${userName}!`,
-        time: "Just now"
-      };
+      const existingIndex = welcomeHistory.findIndex(item =>
+        item.text && item.text.includes(userName)
+      );
 
-      const exists = welcomeHistory.some(item => item.text === welcomeItem.text);
-
-      if (!exists) {
-        welcomeHistory.unshift(welcomeItem);
-        localStorage.setItem("mlbbWelcomeHistory", JSON.stringify(welcomeHistory.slice(0, 10)));
+      if (existingIndex >= 0) {
+        welcomeHistory[existingIndex] = {
+          text: welcomeText,
+          time: welcomeTime
+        };
+      } else {
+        welcomeHistory.unshift({
+          text: welcomeText,
+          time: welcomeTime
+        });
       }
+
+      localStorage.setItem("mlbbWelcomeHistory", JSON.stringify(welcomeHistory.slice(0, 10)));
 
       const items = JSON.parse(localStorage.getItem("mlbbWelcomeHistory") || "[]");
       notificationPanel.querySelectorAll(".notification-item[data-welcome='true']").forEach(item => item.remove());
@@ -4249,8 +4262,8 @@
 
       if (notificationBubble) {
         notificationBubble.innerHTML = `
-          <div class="bubble-title">Welcome</div>
-          <div>Hello, ${userName}!</div>
+          <div class="bubble-title">${currentLang === "lo" ? "ຍິນດີ" : "Welcome"}</div>
+          <div>${currentLang === "lo" ? `ສະບາຍດີ, ${userName}!` : `Hello, ${userName}!`}</div>
         `;
         notificationBubble.classList.add("show");
 
