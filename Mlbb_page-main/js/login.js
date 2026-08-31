@@ -168,6 +168,21 @@ import {
   
             })
           );
+
+          const welcomeName =
+            user.displayName ||
+            (user.email ? user.email.split("@")[0] : "Player");
+
+          const welcomeHistory = JSON.parse(localStorage.getItem("mlbbWelcomeHistory") || "[]");
+          const welcomeEntry = {
+            text: currentLang === "lo" ? `ຍິນດີຕ້ອນຮັບ, ${welcomeName}!` : `Welcome back, ${welcomeName}!`,
+            time: currentLang === "lo" ? "ເມື່ອກີດ" : "Just now"
+          };
+
+          if (!welcomeHistory.some(item => item.text === welcomeEntry.text)) {
+            welcomeHistory.unshift(welcomeEntry);
+            localStorage.setItem("mlbbWelcomeHistory", JSON.stringify(welcomeHistory.slice(0, 10)));
+          }
   
   
           // ----------------------------------------------------

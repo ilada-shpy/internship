@@ -459,6 +459,41 @@
       display: block;
     }
 
+    .notification-bubble {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      min-width: 200px;
+      max-width: 240px;
+      padding: 10px 12px;
+      border: 1px solid rgba(255, 59, 59, 0.38);
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(37, 12, 12, 0.96), rgba(16, 16, 16, 0.96));
+      box-shadow: 0 18px 30px rgba(0, 0, 0, 0.4);
+      color: var(--ink);
+      font-size: 12px;
+      line-height: 1.5;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      z-index: 70;
+    }
+
+    .notification-bubble.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .notification-bubble .bubble-title {
+      color: var(--gold-bright);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
 
     .notification-title {
       margin-bottom: 10px;
@@ -2331,8 +2366,13 @@
         REGISTRATION
       </a>
 
-            <!-- Notifications -->
+      <!-- Notifications -->
       <div class="notification-wrap">
+        <div class="notification-bubble" id="notificationBubble" aria-live="polite">
+          <div class="bubble-title">Welcome</div>
+          <div>Welcome back!</div>
+        </div>
+
         <button
           class="btn-login icon-button"
           id="notificationButton"
@@ -3446,7 +3486,7 @@
                   style="object-position: 10% center;"
                 >
                 <img
-                  src="RO16 2 (1).png"
+                  src="RO16 2.png"
                   alt="Esports news thumbnail alternate"
                   loading="lazy"
                   style="object-position: 10% center;"
@@ -4166,6 +4206,63 @@
         );
       }
     );
+
+
+    function addWelcomeNotification() {
+      const savedUser = JSON.parse(localStorage.getItem("ashveilUser") || "null");
+      const notificationBubble = document.getElementById("notificationBubble");
+
+      if (!savedUser || !notificationPanel) {
+        return;
+      }
+
+      const userName =
+        savedUser.username ||
+        (savedUser.email ? savedUser.email.split("@")[0] : "Player");
+
+      const welcomeHistory = JSON.parse(localStorage.getItem("mlbbWelcomeHistory") || "[]");
+      const welcomeItem = {
+        text: `Welcome back, ${userName}!`,
+        time: "Just now"
+      };
+
+      const exists = welcomeHistory.some(item => item.text === welcomeItem.text);
+
+      if (!exists) {
+        welcomeHistory.unshift(welcomeItem);
+        localStorage.setItem("mlbbWelcomeHistory", JSON.stringify(welcomeHistory.slice(0, 10)));
+      }
+
+      const items = JSON.parse(localStorage.getItem("mlbbWelcomeHistory") || "[]");
+      notificationPanel.querySelectorAll(".notification-item[data-welcome='true']").forEach(item => item.remove());
+
+      items.forEach(item => {
+        const newItem = document.createElement("div");
+        newItem.className = "notification-item unread";
+        newItem.setAttribute("data-welcome", "true");
+        newItem.innerHTML = `
+          <span>${item.text}</span>
+          <span class="notification-time">${item.time}</span>
+        `;
+        notificationPanel.insertBefore(newItem, notificationPanel.firstChild.nextSibling);
+      });
+
+      if (notificationBubble) {
+        notificationBubble.innerHTML = `
+          <div class="bubble-title">Welcome</div>
+          <div>Hello, ${userName}!</div>
+        `;
+        notificationBubble.classList.add("show");
+
+        setTimeout(() => {
+          notificationBubble.classList.remove("show");
+        }, 3000);
+      }
+
+      updateNotificationCount();
+    }
+
+    addWelcomeNotification();
 
 
     /* =========================================================

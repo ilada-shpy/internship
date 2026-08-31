@@ -865,6 +865,19 @@
               ashveilUser
             )
           );
+
+          const welcomeHistory = JSON.parse(localStorage.getItem("mlbbWelcomeHistory") || "[]");
+          const welcomeEntry = {
+            text: currentLang === "lo"
+              ? `ຍິນດີຕ້ອນຮັບ, ${ashveilUser.username || "Player"}!`
+              : `Welcome back, ${ashveilUser.username || "Player"}!`,
+            time: currentLang === "lo" ? "ເມື່ອກີດ" : "Just now"
+          };
+
+          if (!welcomeHistory.some(item => item.text === welcomeEntry.text)) {
+            welcomeHistory.unshift(welcomeEntry);
+            localStorage.setItem("mlbbWelcomeHistory", JSON.stringify(welcomeHistory.slice(0, 10)));
+          }
   
   
           console.log(
