@@ -413,6 +413,7 @@
     .notification-count {
       position: absolute;
       top: -6px;
+
       right: -6px;
       min-width: 18px;
       height: 18px;
@@ -1628,7 +1629,9 @@
 
       width: 100%;
 
-      position: relative;
+      border-bottom:
+        2px solid
+        #650f16bb;
 
       margin:
         26px
@@ -1637,50 +1640,10 @@
     }
 
 
-    .tabs::after {
-
-      content: "";
-
-      position: absolute;
-
-      left: 0;
-      right: 0;
-      bottom: 0;
-
-      height: 2px;
-
-      background:
-        linear-gradient(
-          90deg,
-          transparent,
-          #5c080d 12%,
-          #a5101b 28%,
-          #ff2638 43%,
-          #ff7a7a 50%,
-          #ff2638 57%,
-          #a5101b 72%,
-          #5c080d 88%,
-          transparent
-        );
-
-      opacity: .8;
-
-      box-shadow:
-        0 0 5px
-        rgba(255, 38, 56, .95),
-        0 0 12px
-        rgba(255, 59, 59, .75),
-        0 0 24px
-        rgba(215, 25, 32, .55);
-    }
-
-
     /* News Tab */
     .tab {
 
       position: relative;
-
-      z-index: 1;
 
       flex: 0 0 15%;
 
@@ -1914,6 +1877,59 @@
       height: 100%;
       object-fit: cover;
     }
+
+    .round16-card .news-thumb {
+      position: relative;
+      overflow: hidden;
+      background: #0d0d0d;
+    }
+
+    .round16-card .news-thumb img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+    }
+
+    .round16-card .news-thumb img:first-child {
+  opacity: 1;
+  transform: translateX(0);
+  animation: round16SlideA 6s ease-in-out infinite;
+}
+
+.round16-card .news-thumb img:last-child {
+  opacity: 0;
+  transform: translateX(100%);
+  animation: round16SlideB 6s ease-in-out infinite;
+}
+
+@keyframes round16SlideA {
+  0%, 45% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  55%, 100% {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes round16SlideB {
+  0%, 45% {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  55%, 90% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+}
 
 
     /* News Content */
@@ -2230,6 +2246,15 @@
 
         <a
           class="nav-link"
+          href="index.html"
+          data-home-link
+          data-i18n="navHome"
+        >
+          Home
+        </a>
+
+        <a
+          class="nav-link"
           href="#news"
           data-i18n="navNews"
         >
@@ -2369,6 +2394,14 @@
     >
 
       <a
+        href="index.html"
+        data-home-link
+        data-i18n="navHome"
+      >
+        Home
+      </a>
+
+      <a
         href="#news"
         data-i18n="navNews"
       >
@@ -2406,7 +2439,7 @@
        HERO AREA
        ========================================================= -->
 
-  <div class="hero-row">
+      <div class="hero-row" id="home">
 
 
     <!-- =======================================================
@@ -3401,6 +3434,39 @@
 
             <!-- Esports News -->
             <a
+              class="news-card round16-card"
+              href="news/world-cup-playoffs.html"
+            >
+
+              <div class="news-thumb">
+                <img
+                  src="round of 16.png"
+                  alt="Esports news thumbnail"
+                  loading="lazy"
+                  style="object-position: 10% center;"
+                >
+                <img
+                  src="RO16 2 (1).png"
+                  alt="Esports news thumbnail alternate"
+                  loading="lazy"
+                  style="object-position: 10% center;"
+                >
+              </div>
+
+              <div class="news-body">
+                <div class="news-tag">ESPORTS</div>
+                <div class="news-title">Round of 16</div>
+                <div class="news-meta">
+                  <span>👁 68,786</span>
+                  <span>2026-06-20</span>
+                </div>
+              </div>
+
+            </a>
+
+
+            <!-- Esports News -->
+            <a
               class="news-card"
               href="news/world-cup-playoffs.html"
             >
@@ -3567,6 +3633,11 @@
 
 
       /* Navigation */
+      navHome: {
+        lo: "ໜ້າຫຼັກ",
+        en: "Home"
+      },
+      
       navNews: {
         lo: "ຂ່າວ",
         en: "News"
@@ -3637,12 +3708,12 @@
       },
 
       slide1Span: {
-        lo: "ຍິນດີຕ້ອນຮັບເຂົ້າໃນ MLBB",
+        lo: "ຍິນດີຕ້ອນຮັບເຂົ້າສູ່ MLBB",
         en: "Welcome to MLBB"
       },
 
       slide1Desc: {
-        lo: "ສາມາດຕິດຕາມຂ່າວສານຜ່ານເວບໄຊຮເຮົາໄດ້ທີ່ນີ້.",
+        lo: "ສາມາດຕິດຕາມຂ່າວສານຜ່ານເວບໄຊສເຮົາໄດ້ທີ່ນີ້.",
         en: "You can follow the news through our website here."
       },
 
@@ -3939,6 +4010,18 @@
         () => setActiveNavLink(link)
       );
     });
+
+    document
+      .querySelectorAll("[data-home-link]")
+      .forEach(link => {
+        link.addEventListener("click", event => {
+          event.preventDefault();
+          window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+          });
+        });
+      });
 
     const activeHashLink =
       navLinks.find(link => link.hash === window.location.hash);
